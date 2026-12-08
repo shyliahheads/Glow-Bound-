@@ -1,16 +1,22 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GLOWBOUND is a small pixel platformer. Jump, collect stars, and reach the finish.">
   <title>GLOWBOUND | Pixel Platformer</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main class="game-shell">
     <header class="top-bar">
-      <div class="brand">GLOWBOUND</div>
-      <div class="stats">
+      <div class="brand-wrap">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <div class="brand">GLOWBOUND</div>
+      </div>
+
+      <div class="stats" aria-label="Game statistics">
         <span>LEVEL <strong id="levelNumber">1</strong></span>
         <span>SCORE <strong id="score">0</strong></span>
         <span>BEST <strong id="bestScore">0</strong></span>
@@ -25,10 +31,16 @@
       <div class="screen" id="startScreen">
         <div class="screen-card">
           <p class="eyebrow">A SMALL PIXEL PLATFORMER</p>
-          <h1>GLOWBOUND</h1>
-          <p>Jump, collect, and reach the end.</p>
-          <button id="startButton">PLAY</button>
-          <p class="controls-note">MOVE: A / D or ← / → &nbsp; • &nbsp; JUMP: SPACE / W / ↑</p>
+          <h1>GLOWBOUND<span>.</span></h1>
+          <p class="intro-copy">
+            Jump, collect stars, and find your way to the finish.
+          </p>
+          <button id="startButton" class="primary-button">
+            PLAY GAME <span aria-hidden="true">→</span>
+          </button>
+          <p class="controls-note">
+            MOVE: A / D OR ← / → <span>•</span> JUMP: SPACE / W / ↑
+          </p>
         </div>
       </div>
 
@@ -37,14 +49,21 @@
           <p class="eyebrow" id="messageEyebrow">LEVEL COMPLETE</p>
           <h2 id="messageTitle">Nice work!</h2>
           <p id="messageText">You made it to the end.</p>
-          <button id="messageButton">NEXT LEVEL</button>
+          <button id="messageButton" class="primary-button">
+            NEXT LEVEL <span aria-hidden="true">→</span>
+          </button>
         </div>
       </div>
     </section>
 
     <footer class="bottom-bar">
-      <p>Reach the flag. Don't fall.</p>
-      <button class="small-button" id="restartButton">RESTART LEVEL</button>
+      <p>
+        <span class="status-dot" aria-hidden="true"></span>
+        REACH THE FLAG. DON'T FALL.
+      </p>
+      <button class="small-button" id="restartButton">
+        RESTART LEVEL ↻
+      </button>
     </footer>
 
     <div class="touch-controls" aria-label="Touch controls">
@@ -52,9 +71,12 @@
         <button class="touch-button" data-key="ArrowLeft" aria-label="Move left">◀</button>
         <button class="touch-button" data-key="ArrowRight" aria-label="Move right">▶</button>
       </div>
-      <button class="touch-button jump-button" data-key="Space" aria-label="Jump">JUMP</button>
+      <button class="touch-button jump-button" data-key="Space" aria-label="Jump">
+        JUMP ↑
+      </button>
     </div>
   </main>
+
   <script src="script.js"></script>
 </body>
 </html>
